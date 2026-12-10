@@ -1,27 +1,29 @@
+import Header from '@/components/Header'
 import Hero from '@/components/Hero'
+import StackStrip from '@/components/StackStrip'
 import Services from '@/components/Services'
-import Benefits from '@/components/Benefits'
 import Portfolio from '@/components/Portfolio'
 import Process from '@/components/Process'
+import Benefits from '@/components/Benefits'
 import Testimonials from '@/components/Testimonials'
-import ContactForm from '@/components/ContactForm'
-import CTA from '@/components/CTA'
+import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
-import Header from '@/components/Header'
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <>
       <Header />
-      <Hero />
-      <Services />
-      <Benefits />
-      <Portfolio />
-      <Process />
-      <Testimonials />
-      <ContactForm />
-      <CTA />
+      <main>
+        <Hero />
+        <StackStrip />
+        <Services />
+        <Portfolio />
+        <Process />
+        <Benefits />
+        <Testimonials />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   )
 }
