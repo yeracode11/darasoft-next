@@ -65,7 +65,7 @@ export const cases = [
     category: 'E-commerce · Кондитерская сеть',
     title: 'Интернет-магазин для сети кондитерских',
     stack: 'Next.js · TypeScript · Spring Boot · PostgreSQL',
-    image: '', // путь к скриншоту в /public, например '/cases/qulpynai.jpg'
+    image: '/cases/qulpynai.jpg', // путь к скриншоту в /public, например '/cases/qulpynai.jpg'
   },
   {
     category: 'Мобильное приложение · Авто',
