@@ -1,4 +1,5 @@
 import CountUp from './CountUp'
+import Typewriter from './Typewriter'
 import { ArrowRight } from './Icons'
 import { stats } from '@/lib/content'
 
@@ -14,7 +15,7 @@ export default function Hero() {
       </div>
 
       <h1 className="max-w-[1180px] text-[clamp(44px,7.6vw,116px)] font-semibold leading-[0.96] tracking-[-0.045em] text-balance">
-        Разрабатываем софт, на&nbsp;котором держится ваш бизнес
+        <Typewriter text={'Разрабатываем софт, на котором держится ваш бизнес'} />
       </h1>
 
       <div className="mt-14 flex flex-wrap items-end justify-between gap-12">

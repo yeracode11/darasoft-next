@@ -47,7 +47,37 @@ body {
   transform: none;
 }
 
+/* Эффект печати заголовка (Typewriter.tsx) */
+.js .tw-rest {
+  opacity: 0;
+}
+.tw-caret {
+  display: none;
+}
+.js .tw-caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.82em;
+  margin: 0 0.04em -0.04em;
+  background: #00a08f;
+  animation: tw-blink 1s steps(1) infinite;
+}
+.js .tw-caret.tw-caret-done {
+  display: none;
+}
+@keyframes tw-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .js .tw-rest {
+    opacity: 1;
+  }
+  .js .tw-caret {
+    display: none;
+  }
   html {
     scroll-behavior: auto;
   }
