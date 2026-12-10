@@ -1,24 +1,26 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import '@fontsource-variable/onest'
+import '@fontsource-variable/jetbrains-mono'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin', 'cyrillic'] })
-
 export const metadata: Metadata = {
-  title: 'Darasoft - IT Аутсорсинг | Разработка Программного Обеспечения',
-  description: 'Профессиональная разработка программного обеспечения на заказ. Веб-приложения, мобильные приложения, облачные решения. Опытная команда разработчиков для вашего бизнеса.',
-  keywords: 'IT аутсорсинг, разработка ПО, веб-разработка, мобильная разработка, облачные решения, программное обеспечение на заказ',
+  title: 'Darasoft — разработка программного обеспечения на заказ',
+  description:
+    'Веб-платформы, мобильные приложения, облачные решения и интеграции с 1С под задачи бизнеса. Старт за неделю, MVP за 2–4 недели. Резидент Astana IT Hub.',
+  keywords:
+    'IT аутсорсинг, разработка ПО, веб-разработка, мобильная разработка, облачные решения, интеграция 1С, программное обеспечение на заказ, Астана',
   authors: [{ name: 'Darasoft' }],
   openGraph: {
-    title: 'Darasoft - IT Аутсорсинг | Разработка Программного Обеспечения',
-    description: 'Профессиональная разработка программного обеспечения на заказ. Веб-приложения, мобильные приложения, облачные решения.',
+    title: 'Darasoft — разработка программного обеспечения на заказ',
+    description:
+      'Веб-платформы, мобильные приложения и интеграции под задачи бизнеса. Старт за неделю, MVP за 2–4 недели.',
     type: 'website',
     locale: 'ru_RU',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Darasoft - IT Аутсорсинг',
-    description: 'Профессиональная разработка программного обеспечения на заказ.',
+    title: 'Darasoft — разработка ПО на заказ',
+    description: 'Веб-платформы, мобильные приложения и интеграции под задачи бизнеса.',
   },
   robots: {
     index: true,
@@ -31,19 +33,16 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'your-google-verification-code',
-  },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru">
-      <body className={inter.className}>{children}</body>
+    <html lang="ru" suppressHydrationWarning>
+      <head>
+        {/* Включает анимации появления только когда JS работает */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body>{children}</body>
     </html>
   )
 }

@@ -1,145 +1,77 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { nav } from '@/lib/content'
 
 export default function Header() {
+  const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-lg'
-          : 'bg-white/95 backdrop-blur-md'
+    <header
+      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
+        scrolled || open ? 'border-line bg-paper/90 backdrop-blur-md' : 'border-transparent bg-paper'
       }`}
     >
-      <nav className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <motion.a
-            href="/"
-            aria-label="Darasoft"
-            className="flex items-center"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-          >
-            <Image
-              src="/logo-darasoft.png"
-              alt="Darasoft"
-              width={80}
-              height={58}
-              priority
-            />
-          </motion.a>
-          <div className="hidden md:flex items-center space-x-8">
-            {['Услуги', 'Портфолио', 'Процесс'].map((item, index) => (
-              <motion.a
-                key={item}
-                href={`#${item === 'Услуги' ? 'services' : item === 'Портфолио' ? 'portfolio' : 'process'}`}
-                className={`transition-colors ${
-                  scrolled
-                    ? 'text-gray-700 hover:text-primary-600'
-                    : 'text-gray-700 hover:text-primary-600'
-                }`}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -2 }}
-              >
-                {item}
-              </motion.a>
-            ))}
-            <motion.a
-              href="#contact"
-              className="bg-primary-600 text-white px-6 py-2 rounded-lg hover:bg-primary-700 transition-colors"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3 }}
-              whileHover={{ scale: 1.05, boxShadow: '0 10px 20px rgba(59, 130, 246, 0.3)' }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Связаться
-            </motion.a>
-          </div>
-          <motion.button
-            className={`md:hidden transition-colors ${
-              scrolled ? 'text-gray-700' : 'text-gray-700'
-            }`}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            whileTap={{ scale: 0.9 }}
-          >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-          </motion.button>
-        </div>
-      </nav>
+      <div className="wrap flex h-[84px] items-center justify-between gap-6">
+        <a href="#top" aria-label="Darasoft — на главную" className="flex items-center">
+          <Image src="/logo-darasoft.png" alt="Darasoft" width={96} height={68} priority />
+        </a>
 
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-t"
+        <nav className="hidden gap-9 text-[15px] font-medium md:flex" aria-label="Основная навигация">
+          {nav.map((item) => (
+            <a key={item.href} href={item.href} className="transition-colors hover:text-teal-dark">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a
+            href="#contact"
+            className="hidden h-11 items-center rounded-full bg-ink px-5 text-[15px] font-medium text-paper transition-colors hover:bg-teal-dark sm:inline-flex"
           >
-            <div className="container mx-auto px-6 py-4 space-y-4">
-              <motion.a
-                href="#services"
-                className="block text-gray-700 hover:text-primary-600"
-                whileHover={{ x: 5 }}
+            Обсудить проект
+          </a>
+          <button
+            type="button"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-ink md:hidden"
+            aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 8h16M4 16h16" />}
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <nav id="mobile-menu" className="border-t border-line md:hidden" aria-label="Мобильная навигация">
+          <div className="wrap flex flex-col py-4">
+            {nav.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="flex h-12 items-center border-b border-line text-lg font-medium last:border-0"
               >
-                Услуги
-              </motion.a>
-              <motion.a
-                href="#portfolio"
-                className="block text-gray-700 hover:text-primary-600"
-                whileHover={{ x: 5 }}
-              >
-                Портфолио
-              </motion.a>
-              <motion.a
-                href="#process"
-                className="block text-gray-700 hover:text-primary-600"
-                whileHover={{ x: 5 }}
-              >
-                Процесс
-              </motion.a>
-              <motion.a
-                href="#contact"
-                className="block bg-primary-600 text-white px-6 py-2 rounded-lg text-center"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Связаться
-              </motion.a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
+    </header>
   )
 }
