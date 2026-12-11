@@ -83,7 +83,7 @@ export const cases = [
     category: 'Desktop · Склад',
     title: 'Система управления складом',
     stack: 'Flutter · BLoC · Node.js · PostgreSQL',
-    image: '',
+    image: '/cases/warehouse.jpg',
   },
 ]
 
