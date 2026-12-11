@@ -47,6 +47,17 @@ body {
   transform: none;
 }
 
+/* Лента партнёров: едет в обратную сторону от строки технологий, края мягко гаснут.
+   gap и отступ в конце равны, чтобы стык двух копий был незаметен. */
+.partners-track {
+  padding-right: 0.75rem;
+  animation: marquee 45s linear infinite reverse;
+}
+.partners-marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
 /* Эффект печати заголовка (Typewriter.tsx) */
 .js .tw-rest {
   opacity: 0;
@@ -88,5 +99,19 @@ body {
   }
   .marquee-track {
     animation: none !important;
+  }
+  /* Без движения: одна копия логотипов, переносится на несколько строк */
+  .partners-track {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 1.25rem;
+  }
+  .partners-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-dup {
+    display: none;
   }
 }
