@@ -22,7 +22,7 @@ export default function Header() {
       }`}
     >
       <div className="wrap flex h-[84px] items-center justify-between gap-6">
-        <a href="#top" aria-label="Darasoft — на главную" className="flex items-center">
+        <a href="/" aria-label="Darasoft — на главную" className="flex items-center">
           <Image src="/logo-darasoft.png" alt="Darasoft" width={96} height={68} priority />
         </a>
 
@@ -36,7 +36,7 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           <a
-            href="#contact"
+            href="/#contact"
             className="hidden h-11 items-center rounded-full bg-ink px-5 text-[15px] font-medium text-paper transition-colors hover:bg-teal-dark sm:inline-flex"
           >
             Обсудить проект

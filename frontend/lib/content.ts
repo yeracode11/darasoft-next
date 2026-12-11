@@ -16,10 +16,10 @@ export const company = {
 }
 
 export const nav = [
-  { label: 'Услуги', href: '#services' },
-  { label: 'Проекты', href: '#cases' },
-  { label: 'Процесс', href: '#process' },
-  { label: 'Контакты', href: '#contact' },
+  { label: 'Услуги', href: '/#services' },
+  { label: 'Проекты', href: '/#cases' },
+  { label: 'Процесс', href: '/#process' },
+  { label: 'Контакты', href: '/#contact' },
 ]
 
 export const stats = [
@@ -63,33 +63,6 @@ export const services = [
     title: 'Поддержка и рост',
     text: 'Мониторинг 24/7, оптимизация и масштабирование после запуска.',
     tags: 'Мониторинг · производительность · масштабирование',
-  },
-]
-
-export const cases = [
-  {
-    category: 'E-commerce · Кондитерская сеть',
-    title: 'Интернет-магазин для сети кондитерских',
-    stack: 'Next.js · TypeScript · Spring Boot · PostgreSQL',
-    image: '/cases/qulpynai.jpg', // путь к скриншоту в /public, например '/cases/qulpynai.jpg'
-  },
-  {
-    category: 'Мобильное приложение · Авто',
-    title: 'Запись в автосервис и покупка запчастей',
-    stack: 'Flutter · Node.js · PostgreSQL',
-    image: '/cases/autoservice.jpg',
-  },
-  {
-    category: 'IoT · Промышленность',
-    title: 'Мониторинг промышленного оборудования',
-    stack: 'Zabbix · Arduino',
-    image: '/cases/monitoring.jpg',
-  },
-  {
-    category: 'Desktop · Склад',
-    title: 'Система управления складом',
-    stack: 'Flutter · BLoC · Node.js · PostgreSQL',
-    image: '/cases/warehouse.jpg',
   },
 ]
 

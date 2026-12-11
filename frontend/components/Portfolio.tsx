@@ -1,8 +1,9 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import Reveal from './Reveal'
 import SectionHead from './SectionHead'
 import { ArrowUpRight } from './Icons'
-import { cases } from '@/lib/content'
+import { cases } from '@/lib/cases'
 
 export default function Portfolio() {
   return (
@@ -11,12 +12,13 @@ export default function Portfolio() {
         <SectionHead title="Проекты" text="Продукты, которые уже работают у наших клиентов." dark />
         <div className="grid grid-cols-1 gap-x-8 gap-y-14 lg:grid-cols-2">
           {cases.map((c, i) => (
-            <Reveal as="article" key={c.title} delay={(i % 2) * 100} className="group flex flex-col gap-5">
+            <Reveal as="article" key={c.slug} delay={(i % 2) * 100}>
+              <Link href={`/cases/${c.slug}`} className="group flex flex-col gap-5">
               <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-ink-2">
                 {c.image ? (
                   <Image
                     src={c.image}
-                    alt={c.title}
+                    alt={c.imageAlt}
                     fill
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
@@ -33,6 +35,7 @@ export default function Portfolio() {
               <div className="label text-dim">{c.category}</div>
               <h3 className="text-[26px] font-semibold leading-tight tracking-[-0.03em] md:text-[28px]">{c.title}</h3>
               <div className="font-mono text-[13px] text-teal-light">{c.stack}</div>
+              </Link>
             </Reveal>
           ))}
         </div>

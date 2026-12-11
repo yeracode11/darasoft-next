@@ -2,8 +2,10 @@ import type { Metadata } from 'next'
 import '@fontsource-variable/onest'
 import '@fontsource-variable/jetbrains-mono'
 import './globals.css'
+import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Darasoft — разработка программного обеспечения на заказ',
   description:
     'Веб-платформы, мобильные приложения, облачные решения и интеграции с 1С под задачи бизнеса. Старт за неделю, MVP за 2–4 недели. Резидент Astana IT Hub.',
