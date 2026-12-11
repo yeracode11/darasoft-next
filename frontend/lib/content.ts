@@ -4,8 +4,6 @@ export const contacts = {
   phone: '+7 (775) 766-69-86',
   phoneHref: 'tel:+77757666986',
   email: 'info@darasoft.kz',
-  telegram: '@darasoft',
-  telegramHref: 'https://t.me/darasoft',
   instagramHref: '', // пусто — ссылка не показывается
 }
 

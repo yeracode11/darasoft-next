@@ -55,9 +55,6 @@ export default function Contact() {
             <a href={`mailto:${contacts.email}`} className="w-fit underline-offset-4 hover:underline">
               {contacts.email}
             </a>
-            <a href={contacts.telegramHref} className="w-fit underline-offset-4 hover:underline">
-              Telegram — {contacts.telegram}
-            </a>
           </div>
         </Reveal>
 
@@ -127,7 +124,7 @@ export default function Contact() {
               {status === 'success' && <span className="text-teal-light">Заявка отправлена. Ответим в течение рабочего дня.</span>}
               {status === 'error' && (
                 <span className="text-[#FF8A88]">
-                  {error}. Напишите нам в Telegram или позвоните.
+                  {error}. Позвоните или напишите нам на почту.
                 </span>
               )}
               {(status === 'idle' || status === 'sending') && 'Ответим в течение рабочего дня.'}

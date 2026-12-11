@@ -6,6 +6,8 @@ services:
     build:
       context: ./frontend
     container_name: darasoftmain_frontend
+    # TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID для заявок с сайта — см. .env.example
+    env_file: .env
     restart: unless-stopped
     networks: [daranet]
     healthcheck:

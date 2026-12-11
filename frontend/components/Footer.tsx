@@ -14,9 +14,6 @@ export default function Footer() {
             ))}
           </nav>
           <div className="flex flex-wrap gap-7">
-            <a href={contacts.telegramHref} className="transition-colors hover:text-teal-light">
-              Telegram
-            </a>
             {contacts.instagramHref && (
               <a href={contacts.instagramHref} className="transition-colors hover:text-teal-light">
                 Instagram
