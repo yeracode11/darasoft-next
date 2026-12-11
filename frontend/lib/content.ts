@@ -31,6 +31,24 @@ export const stack = [
   'Java / Spring', 'PostgreSQL', 'Docker', 'Kubernetes', 'AWS', '1С',
 ]
 
+// Партнёры: лого лежат в /public/partners. Без logo показывается текстовый логотип.
+export const partners: {
+  name: string
+  logo?: string
+  width?: number
+  height?: number
+  bg: string
+  color?: string
+}[] = [
+  { name: 'Qulpynai', logo: '/partners/qulpynai.png', width: 263, height: 86, bg: '#FFFFFF' },
+  { name: 'Japjaryq', logo: '/partners/japjaryq.png', width: 229, height: 159, bg: '#FEC901' },
+  { name: 'SMAN Almaty', logo: '/partners/sman.png', width: 409, height: 480, bg: '#FFFFFF' },
+  { name: 'ZerDesh Innovation', logo: '/partners/zerdesh.png', width: 366, height: 414, bg: '#FFFFFF' },
+  { name: 'Партнёр', logo: '/partners/partner-bird.png', width: 480, height: 480, bg: '#FFFFFF' },
+  { name: 'BMG Holding', logo: '/partners/bmg-holding.png', width: 720, height: 164, bg: '#121212' },
+  { name: 'DILAN', bg: '#FFFFFF', color: '#121212' },
+]
+
 export const services = [
   {
     title: 'Веб-разработка',
