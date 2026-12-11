@@ -77,7 +77,7 @@ export const cases = [
     category: 'IoT · Промышленность',
     title: 'Мониторинг промышленного оборудования',
     stack: 'Zabbix · Arduino',
-    image: '',
+    image: '/cases/monitoring.jpg',
   },
   {
     category: 'Desktop · Склад',
