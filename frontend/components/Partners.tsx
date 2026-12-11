@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import Reveal from './Reveal'
 import { partners } from '@/lib/content'
 
 function Logo({ p }: { p: (typeof partners)[number] }) {
@@ -25,12 +24,10 @@ function Logo({ p }: { p: (typeof partners)[number] }) {
 /** Лента одноцветных логотипов. Копии нужны только для бесшовной прокрутки. */
 export default function Partners() {
   return (
-    <section className="border-b border-line py-14 md:py-16" aria-labelledby="partners-title">
-      <Reveal className="wrap mb-8">
-        <h2 id="partners-title" className="label text-[13px] text-muted">
-          Нам доверяют
-        </h2>
-      </Reveal>
+    <section className="border-b border-line py-8 md:py-10" aria-labelledby="partners-title">
+      <h2 id="partners-title" className="sr-only">
+        Наши партнёры
+      </h2>
       <div className="partners-marquee overflow-hidden">
         <ul className="marquee-track partners-track flex w-max items-center gap-14 md:gap-20">
           {partners.map((p) => (
