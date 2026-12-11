@@ -71,7 +71,7 @@ export const cases = [
     category: 'Мобильное приложение · Авто',
     title: 'Запись в автосервис и покупка запчастей',
     stack: 'Flutter · Node.js · PostgreSQL',
-    image: '',
+    image: '/cases/autoservice.jpg',
   },
   {
     category: 'IoT · Промышленность',
