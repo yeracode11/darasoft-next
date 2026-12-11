@@ -9,6 +9,12 @@ export const contacts = {
   instagramHref: '', // пусто — ссылка не показывается
 }
 
+export const company = {
+  fullName: 'Товарищество с ограниченной ответственностью «DaraSoft»',
+  bin: '250640026789',
+  address: 'г. Алматы, Ауэзовский район, мкр. Мамыр-4, д. 62, индекс A10E8M0',
+}
+
 export const nav = [
   { label: 'Услуги', href: '#services' },
   { label: 'Проекты', href: '#cases' },

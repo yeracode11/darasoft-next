@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { contacts, nav } from '@/lib/content'
+import { company, contacts, nav } from '@/lib/content'
 
 export default function Footer() {
   return (
@@ -31,6 +31,14 @@ export default function Footer() {
         >
           dara<span className="text-teal-light">soft</span>
           <span className="text-brand-red">.</span>
+        </div>
+
+        <div className="mb-8 grid grid-cols-1 gap-x-10 gap-y-3 border-t border-ink-3 pt-8 text-sm text-dim md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+          <p>{company.fullName}</p>
+          <p>
+            БИН <span className="font-mono">{company.bin}</span>
+          </p>
+          <p>Юридический адрес: {company.address}</p>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[13px] text-faint">

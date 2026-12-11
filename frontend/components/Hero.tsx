@@ -11,7 +11,7 @@ export default function Hero() {
           <span className="h-2 w-2 rounded-full bg-brand-red" aria-hidden="true" />
           Принимаем проекты на январь
         </span>
-        <span>Астана · Резидент Astana IT Hub</span>
+        <span>Резидент Astana IT Hub</span>
       </div>
 
       <h1 className="max-w-[1180px] text-[clamp(44px,7.6vw,116px)] font-semibold leading-[0.96] tracking-[-0.045em] text-balance">
