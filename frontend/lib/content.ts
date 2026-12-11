@@ -31,22 +31,17 @@ export const stack = [
   'Java / Spring', 'PostgreSQL', 'Docker', 'Kubernetes', 'AWS', '1С',
 ]
 
-// Партнёры: лого лежат в /public/partners. Без logo показывается текстовый логотип.
-export const partners: {
-  name: string
-  logo?: string
-  width?: number
-  height?: number
-  bg: string
-  color?: string
-}[] = [
-  { name: 'Qulpynai', logo: '/partners/qulpynai.png', width: 263, height: 86, bg: '#FFFFFF' },
-  { name: 'Japjaryq', logo: '/partners/japjaryq.png', width: 229, height: 159, bg: '#FEC901' },
-  { name: 'SMAN Almaty', logo: '/partners/sman.png', width: 409, height: 480, bg: '#FFFFFF' },
-  { name: 'ZerDesh Innovation', logo: '/partners/zerdesh.png', width: 366, height: 414, bg: '#FFFFFF' },
-  { name: 'Партнёр', logo: '/partners/partner-bird.png', width: 480, height: 480, bg: '#FFFFFF' },
-  { name: 'BMG Holding', logo: '/partners/bmg-holding.png', width: 720, height: 164, bg: '#121212' },
-  { name: 'DILAN', bg: '#FFFFFF', color: '#121212' },
+// Партнёры: одноцветные лого в /public/partners/mono. h — высота на сайте в px,
+// подобрана на глаз, чтобы широкие и квадратные лого выглядели одного «веса».
+// Без logo показывается текстовый логотип.
+export const partners: { name: string; logo?: string; width?: number; height?: number; h: number }[] = [
+  { name: 'Qulpynai', logo: '/partners/mono/qulpynai.png', width: 367, height: 120, h: 40 },
+  { name: 'Japjaryq', logo: '/partners/mono/japjaryq.png', width: 173, height: 120, h: 52 },
+  { name: 'SMAN Almaty', logo: '/partners/mono/sman.png', width: 102, height: 120, h: 50 },
+  { name: 'ZerDesh Innovation', logo: '/partners/mono/zerdesh.png', width: 106, height: 120, h: 56 },
+  { name: 'Партнёр', logo: '/partners/mono/partner-bird.png', width: 117, height: 120, h: 48 },
+  { name: 'BMG Holding', logo: '/partners/mono/bmg-holding.png', width: 420, height: 96, h: 30 },
+  { name: 'DILAN', h: 26 },
 ]
 
 export const services = [
