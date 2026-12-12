@@ -23,14 +23,14 @@ export default function Footer() {
         </div>
 
         <div
-          className="my-[72px] select-none text-[clamp(64px,17.5vw,248px)] font-bold leading-[0.85] tracking-[-0.06em]"
+          data-nosnippet className="my-[72px] select-none text-[clamp(64px,17.5vw,248px)] font-bold leading-[0.85] tracking-[-0.06em]"
           aria-hidden="true"
         >
           dara<span className="text-teal-light">soft</span>
           <span className="text-brand-red">.</span>
         </div>
 
-        <div className="mb-8 grid grid-cols-1 gap-x-10 gap-y-3 border-t border-ink-3 pt-8 text-sm text-dim md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+        <div data-nosnippet className="mb-8 grid grid-cols-1 gap-x-10 gap-y-3 border-t border-ink-3 pt-8 text-sm text-dim md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
           <p>{company.fullName}</p>
           <p>
             БИН <span className="font-mono">{company.bin}</span>
@@ -38,7 +38,7 @@ export default function Footer() {
           <p>Юридический адрес: {company.address}</p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[13px] text-faint">
+        <div data-nosnippet className="flex flex-wrap items-center justify-between gap-4 font-mono text-[13px] text-faint">
           <span>© {new Date().getFullYear()} Darasoft. Все права защищены.</span>
           <span className="flex items-center gap-3">
             Резидент
