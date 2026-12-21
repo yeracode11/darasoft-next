@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Reveal from './Reveal'
 import { contacts, projectTypes } from '@/lib/content'
 
@@ -13,6 +13,11 @@ export default function Contact() {
   const [type, setType] = useState(projectTypes[0])
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
+  // Когда форма появилась на экране: боты заполняют её быстрее человека
+  const openedAt = useRef(0)
+  useEffect(() => {
+    openedAt.current = Date.now()
+  }, [])
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -29,6 +34,8 @@ export default function Contact() {
           contact: data.get('contact'),
           message: data.get('message'),
           type,
+          website: data.get('website'),
+          elapsed: Date.now() - openedAt.current,
         }),
       })
       const json = await res.json().catch(() => ({}))
@@ -61,9 +68,17 @@ export default function Contact() {
         <Reveal delay={120} className="flex-[1_1_480px]">
           <form
             onSubmit={onSubmit}
-            className="flex flex-col gap-6 rounded-3xl bg-ink p-6 text-paper sm:p-10"
+            className="relative flex flex-col gap-6 rounded-3xl bg-ink p-6 text-paper sm:p-10"
             aria-describedby="form-status"
           >
+            {/* Ловушка для ботов: поле не видно людям, но боты его заполняют */}
+            <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+              <label>
+                Сайт компании
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
+
             <fieldset>
               <legend className="label mb-3 text-dim">Что нужно сделать</legend>
               <div className="flex flex-wrap gap-2">
